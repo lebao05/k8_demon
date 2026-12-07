@@ -43,10 +43,11 @@ Install guides: [Docker Desktop](https://docs.docker.com/desktop/), [kubectl](ht
 From the project directory:
 
 ```powershell
-.\scripts\start.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1
 ```
 
 The script creates a local cluster if needed, builds the JavaScript app image, loads it into Kind, applies the base manifests, and waits for the Deployment. Open [http://localhost:8080](http://localhost:8080). Refresh several times to see the Service route requests to different pods. The response includes the pod name and demo configuration values.
+The execution-policy override applies only to this PowerShell process; it does not change your machine's policy.
 
 ## Guided exploration
 
@@ -139,5 +140,5 @@ The HPA manifest is applied with the base demo. CPU-based scaling requires a met
 Remove the namespace and the Kind cluster:
 
 ```powershell
-.\scripts\stop.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop.ps1
 ```
